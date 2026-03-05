@@ -1,0 +1,85 @@
+import java.util.*; 
+
+class Employee { 
+    private int employeeId; 
+    private String employeeName; 
+    private String designation; 
+    private double basicSalary; 
+
+    public void setEmployeeId(int id) { 
+        this.employeeId = id; 
+    } 
+
+    public void setEmployeeName(String name) { 
+        this.employeeName = name; 
+    } 
+
+    public void setDesignation(String desig) { 
+        this.designation = desig; 
+    } 
+
+    public void setBasicSalary(double salary) { 
+        this.basicSalary = salary; 
+    } 
+
+    public int getEmployeeId() { 
+        return employeeId; 
+    } 
+
+    public String getEmployeeName() { 
+        return employeeName; 
+    } 
+
+    public String getDesignation() { 
+        return designation; 
+    } 
+
+    public double getBasicSalary() { 
+        return basicSalary; 
+    } 
+
+    public double calculateNetSalary() { 
+        double hra = basicSalary * 0.20; 
+        double da = basicSalary * 0.10; 
+        double pf = basicSalary * 0.08; 
+        return basicSalary + hra + da - pf; 
+    } 
+
+    public void display() { 
+        System.out.println("\nEmployee Payroll Details:"); 
+        System.out.println("Employee ID: " + getEmployeeId()); 
+        System.out.println("Employee Name: " + getEmployeeName()); 
+        System.out.println("Designation: " + getDesignation()); 
+        System.out.printf("Basic Salary: ₹%.2f\n", getBasicSalary()); 
+        System.out.printf("Net Salary: ₹%.2f\n", calculateNetSalary()); 
+    } 
+} 
+
+public class Main { 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+
+        System.out.println("Enter Employee ID:"); 
+        int id = sc.nextInt(); 
+        sc.nextLine(); 
+
+        System.out.println("Enter Employee Name:"); 
+        String name = sc.nextLine(); 
+
+        System.out.println("Enter Designation:"); 
+        String desig = sc.nextLine(); 
+
+        System.out.println("Enter Basic Salary:"); 
+        double salary = sc.nextDouble(); 
+
+        Employee emp = new Employee(); 
+        emp.setEmployeeId(id); 
+        emp.setEmployeeName(name); 
+        emp.setDesignation(desig); 
+        emp.setBasicSalary(salary); 
+
+        emp.display(); 
+
+        sc.close(); 
+    } 
+}
