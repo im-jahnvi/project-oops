@@ -1,0 +1,81 @@
+import java.util.*; 
+
+class StudentInfo { 
+    Long studentId; 
+    String studentName; 
+    int age; 
+    int year; 
+    String dob; 
+    Long mobileno; 
+    String department; 
+    String bloodGroup; 
+
+    StudentInfo(Long a, String b, int c, int d, String e, Long f, String g, String h) { 
+        this.studentId = a; 
+        this.studentName = b; 
+        this.age = c; 
+        this.year = d; 
+        this.dob = e; 
+        this.mobileno = f; 
+        this.department = g; 
+        this.bloodGroup = h; 
+    } 
+
+    void display() { 
+        System.out.println("Student ID: " + studentId); 
+        System.out.println("Student Name: " + studentName); 
+        System.out.println("Age: " + age); 
+        System.out.println("Year of Passing Out: " + year); 
+        System.out.println("Date of Birth: " + dob); 
+        System.out.println("Parent Mobile Number: " + mobileno); 
+        System.out.println("Department: " + department); 
+        System.out.println("Blood Group: " + bloodGroup); 
+    } 
+} 
+
+public class Solution { 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+
+        System.out.println("Enter the number of Students"); 
+        int n = Integer.parseInt(sc.nextLine()); 
+
+        StudentInfo[] s = new StudentInfo[n]; 
+
+        for (int i = 0; i < n; i++) { 
+            System.out.println("Enter Student ID"); 
+            Long studentId = Long.parseLong(sc.nextLine()); 
+
+            System.out.println("Enter Student Name"); 
+            String studentName = sc.nextLine(); 
+
+            System.out.println("Enter Age"); 
+            int age = Integer.parseInt(sc.nextLine()); 
+
+            System.out.println("Enter Year of Passing Out"); 
+            int year = Integer.parseInt(sc.nextLine()); 
+
+            System.out.println("Enter Date of Birth"); 
+            String dob = sc.nextLine(); 
+
+            System.out.println("Enter Parent Mobile Number"); 
+            Long mobileno = Long.parseLong(sc.nextLine()); 
+
+            System.out.println("Enter Department"); 
+            String department = sc.nextLine(); 
+
+            System.out.println("Enter Blood Group"); 
+            String bloodGroup = sc.nextLine(); 
+
+            s[i] = new StudentInfo( 
+                studentId, studentName, age, year, dob, mobileno, department, bloodGroup 
+            ); 
+        } 
+
+        System.out.println("Student Details"); 
+
+        for (int i = 0; i < n; i++) { 
+            s[i].display(); 
+        } 
+    } 
+}
